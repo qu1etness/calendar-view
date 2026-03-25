@@ -1,73 +1,53 @@
-# React + TypeScript + Vite
+# 📅 Calendar View App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Сучасний інтерактивний додаток-календар, побудований на **React**, **TypeScript** та **FullCalendar**. Проект демонструє навички роботи зі складними бібліотеками, управління станом за допомогою кастомних хуків, реалізацію CRUD-операцій та персистентність даних.
 
-Currently, two official plugins are available:
+## ✨ Основні можливості
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+-   **Керування подіями (CRUD):** Створення, редагування та видалення подій.
+-   **LocalStorage Persistence:** Всі події надійно зберігаються у пам'яті браузера і залишаються доступними після оновлення сторінки.
+-   **Drag-and-Drop та Resize:** Легко переносьте події між датами або змінюйте їхню тривалість прямо у календарі.
+-   **Різні режими перегляду:** Перемикання між місячним, тижневим та денним виглядами.
+-   **Кастомний UI (Glassmorphism):** Сучасний дизайн за допомогою **Tailwind CSS**, власна система модальних вікон та адаптивний лейаут.
+-   **Автоматичне групування:** Відображення лімітованої кількості подій на день з посиланням "+ more" для зручного перегляду.
 
-## React Compiler
+## 🛠 Технологічний стек
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+-   **Frontend:** [React 19](https://react.dev/), [TypeScript](https://www.typescriptlang.org/)
+-   **Стилізація:** [Tailwind CSS](https://tailwindcss.com/)
+-   **Бібліотека календаря:** [FullCalendar](https://fullcalendar.io/)
+-   **Іконки:** [Lucide React](https://lucide.dev/)
+-   **Управління станом:** Custom React Hooks (`useEvents`, `useCalendar`)
 
-## Expanding the ESLint configuration
+## 🚀 Швидкий старт
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Встановлення залежностей
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Запуск у режимі розробки
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+Додаток буде доступний за адресою [http://localhost:5173](http://localhost:5173).
+
+## 📁 Структура проекту
+
+```
+src/
+├── components/       # UI-компоненти (Button, Modal, InputField)
+├── hooks/            # Бізнес-логіка (useEvents, useCalendar)
+├── layouts/          # Основні шаблони сторінок (Sidebar, Header)
+├── pages/            # Сторінки додатку
+├── context/          # Контекст для модальних вікон
+└── lib/              # Утиліти та конфігурації
+```
+
+## 🧠 Архітектурні рішення
+
+1.  **Розділення логіки та UI:** Весь функціонал календаря винесено у хук `useCalendar`, а управління масивом подій (збереження, фільтрація) — у `useEvents`. Це робить компоненти легко читабельними.
+2.  **Generic Context:** Для модальних вікон реалізовано паттерн Generic Modal Context, що дозволяє створювати гнучкі та стабільні UI-компоненти.
+3.  **Performance Fix:** Оптімізовано перерендер календаря за допомогою `useMemo` та перевірок на зміну дат у `handleEventChange`, що прибрало затримки при використанні Drag-and-Drop.
