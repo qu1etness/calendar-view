@@ -38,7 +38,7 @@ export const useEvents = () => {
      const updateEvent = (id: string | number, updates: Partial<CalendarEvent>) => {
           setEvents((prev) => prev.map((e) => {
                if (e.id == id) {
-                    const newEvent = { ...e, start: updates.start, end: updates.end }
+                    const newEvent = { ...e, ...updates }
                     return newEvent
                }
                return e

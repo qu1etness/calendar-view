@@ -1,6 +1,6 @@
-import './App.css'
 import MainLayout from './layouts/main-layout'
 import CalendarPage from './pages/calendar-page'
+import './index.css'
 
 function App() {
 

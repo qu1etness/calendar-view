@@ -51,6 +51,8 @@ const useCalendar = () => {
           updateEvent(changeInfo.event.id, {
                start: changeInfo.event.start!,
                end: changeInfo.event.end!,
+               title: changeInfo.event.title,
+               color: changeInfo.event.backgroundColor
           })
      }
 

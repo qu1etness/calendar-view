@@ -30,6 +30,9 @@ export default function Calendar() {
                          selectable={true}
                          selectMirror={true}
                          dayMaxEvents={true}
+                         eventDurationEditable={true}
+                         eventResizableFromStart={true}
+                         fixedWeekCount={true}
                          events={events as EventInput[]}
 
                          select={handleDateSelect}
