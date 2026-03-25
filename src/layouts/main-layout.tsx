@@ -4,14 +4,17 @@ import type { ComponentProps } from "react"
 
 const MainLayout = ({ children, ...props }: ComponentProps<"div">) => {
      return (
-          <div {...props}>
-               <Header />
-               <>
-                    <NavBar />
-                    <main>
+          <div
+               className="flex w-full min-h-screen "
+               {...props}
+          >
+               <NavBar />
+               <div className="flex-1">
+                    <Header />
+                    <main className="flex-1 bg-secondary">
                          {children}
                     </main>
-               </>
+               </div>
           </div>
      )
 }
